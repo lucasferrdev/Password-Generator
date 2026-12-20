@@ -23,9 +23,13 @@ export default () => {
             return;
         }
 
-        await navigator.clipboard.writeText(password);
-
-        btnCopy.textContent = 'Copied!';
+        try {
+            await navigator.clipboard.writeText(password);
+            btnCopy.textContent = 'Copied!';
+        } catch (error) {
+            btnCopy.textContent = 'Copy failed!';
+            console.error('Error copying password:', error);
+        }
     });
 };
 
